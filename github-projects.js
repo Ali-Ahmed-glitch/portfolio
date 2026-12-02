@@ -2,6 +2,7 @@
 (()=>{
  const base='https://github.com/Ali-Ahmed-glitch/';
  const repos=[
+  {slug:'LyricPulse',title:'LyricPulse Studio',category:'DESKTOP APPLICATION',copy:'A Windows music visualizer that turns synchronized lyrics into readable kinetic typography, with animated backgrounds and expressive motion graphics.',tags:['Python','Windows','Motion graphics','Lyrics visualization'],mark:'LYRIC',accent:'PULSE',visual:'lyrics-art'},
   {slug:'BrightSmile',title:'BrightSmile',category:'WEB DEVELOPMENT',copy:'Responsive dental clinic website with appointment booking interface, service showcases and mobile-first animations.',tags:['React','TypeScript','Tailwind CSS'],mark:'BRIGHT',accent:'SMILE',visual:'bright-art'},
   {slug:'active-directory-home-lab',title:'Active Directory Home Lab',category:'SYSTEM ADMINISTRATION',copy:'A personal lab repository exploring Active Directory and Windows domain administration.',tags:['Active Directory','Windows','Home lab'],mark:'ACTIVE',accent:' DIRECTORY',visual:'directory-art'},
   {slug:'cisco-packet-tracer-labs',title:'Cisco Packet Tracer Labs',category:'NETWORKING',copy:'Progressive networking labs covering routing, VLANs, WANs and enterprise firewall configuration.',tags:['Cisco Packet Tracer','Routing','VLANs'],mark:'PACKET',accent:' TRACER',visual:'network-art'},
@@ -15,7 +16,7 @@
   const title=node('div','art-title',repo.mark);title.append(node('span','',repo.accent));visual.append(title,node('div','visual-label',repo.category+' // GITHUB'));
   const info=node('div','project-info');const tags=node('div','chips');repo.tags.forEach(t=>tags.append(node('span','',t)));
   info.append(node('span','tag',repo.category),node('h3','',repo.title),node('p','',repo.copy),tags,link('View repository',base+repo.slug,'details repository-link'));
-  card.append(visual,info);grid.append(card);
+  if(repo.slug==='LyricPulse'){const waveform=node('div','lyrics-wave');waveform.setAttribute('aria-hidden','true');for(let i=0;i<19;i++){const bar=node('i');bar.style.setProperty('--height',String(10+Math.round(42*Math.abs(Math.sin(i*1.6))))+'px');bar.style.setProperty('--delay',String(i*.06)+'s');waveform.append(bar)}visual.prepend(waveform);grid.prepend(card);card.append(visual,info)}else{card.append(visual,info);grid.append(card)}
  }
  const cyber=document.querySelector('[data-project="cyberlock"]');cyber.after(link('View GitHub repository',base+'CYBERLOCK','details repository-link'));
  const projects=document.querySelector('#projects');projects.append(link('View all GitHub repositories',base+'?tab=repositories','btn ghost all-repos'));
