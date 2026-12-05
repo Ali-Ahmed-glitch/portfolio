@@ -27,6 +27,7 @@
   const scrollItems=[...new Set($$(selectors.map(s=>'main section:not(.hero) '+s.replace(/^\.section /,'').replace(/^\.section\b/,'')).join(',')))];
   // Explicit section selectors above avoid nesting the entire section inside a visual mask.
   const entries=[...new Set([...scrollItems,...$$('main section:not(.hero) h2, main section:not(.hero) .section-tag, main section:not(.hero) .section-intro, .contact > p, .contact > .btn, .contact > small')])];
+  entries.splice(0,entries.length,...entries.filter(el=>!el.closest('.collection-body')),...document.querySelectorAll('.collection-summary'));
   entries.forEach(pending);
   const observer=new IntersectionObserver(changes=>{const entering=changes.filter(c=>c.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);if(!entering.length)return;let at=Math.max(queueEnd,performance.now());for(const c of entering){observer.unobserve(c.target);schedule(c.target,at);at+=88}queueEnd=at},{rootMargin:'0px 0px -5% 0px',threshold:.12});entries.forEach(x=>observer.observe(x));
   function start(){booting=true;startTime=performance.now();status.classList.remove('finished');status.querySelector('span').textContent='INITIALIZING';root.classList.remove('assembled');for(const el of [...active.keys()])finish(el);intro.forEach(x=>{done.delete(x.el);queued.delete(x.el);pending(x.el)});for(const a of agents){a.x=vw/2;a.y=vh/2}}
